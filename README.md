@@ -1,7 +1,7 @@
 Gesture Detection using YOLO11 + Raspberry Pi 5 + Sony IMX500 AI Camera
 YOLO11 Hardware License
 
-This repository contains a complete, end-to-end pipeline to implement a real-time hand gesture detection system on the edge. By leveraging YOLO11 nano, the Raspberry Pi 5, and the hardware-accelerated Sony IMX500 AI Camera, this system achieves high-frame-rate embedded inference for three core gestures: Palm, Thumbs Up, and Thumbs Down.
+This repository contains a complete, end-to-end pipeline to implement a real-time hand gesture detection system on the edge. By leveraging YOLO11 nano, the Raspberry Pi 5, and the hardware-accelerated Sony IMX500 AI Camera, this system runs embedded inference for three core gestures: Palm, Thumbs Up, and Thumbs Down.
 
 📌 Project Overview
 The project covers the entire deployment lifecycle:
@@ -32,8 +32,8 @@ Real-Time Detection <── Pi Deployment <── RPK Packaging <── IMX Expo
 📂 Dataset Preparation
 Target Classes
 0: Palm
-1: Thumbs Up
-2: Thumbs Down
+1: Thumbs down
+2: Thumbs up
 Image Collection Guidelines
 To ensure high accuracy and robustness, collect images under varied distributions:
 
@@ -70,8 +70,8 @@ val: ./data/valid/images
 nc: 3
 names:
   - Palm
-  - Thumbs up
   - Thumbs down
+  - Thumbs up
 📦 Installation & Setup
 1. Training Environment (Host PC)
 To set up your workstation for data labeling, training, and exporting:
@@ -157,10 +157,12 @@ python imx500_object_detection_demo.py \
   --bbox-order xy \
   --threshold 0.2
 📊 Results & Live Inference
-The system successfully executes real-time, hardware-accelerated inference via the Sony IMX500 chip. It isolates hand positions against complex environments under varied indoor lighting distributions.
+The model runs on the Raspberry Pi 5 with inference on the Sony IMX500 chip.
 
-Inference Performance Metrics
-Gesture Class	Target Label	Sample Confidence	Detection Bounding Box
-0	Palm (Open Hand)	~0.84	Blue 🟦
-1	Thumbs up	~0.48	White ⬜
-2	Thumbs down	~0.86	Cyan 🟩
+Example confidences from a live demo (single frames, not a formal evaluation):
+Gesture Class	Target Label	Sample Confidence
+0	Palm (Open Hand)	~0.84
+1	Thumbs down	~0.86
+2	Thumbs up	~0.48
+
+Training results are not committed yet. The validation set is small (12 images), so validation mAP should be read with care; a larger validation set is planned.
